@@ -6,9 +6,11 @@ import { useDispatch, useSelector } from "react-redux";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { useRouter } from "next/navigation";
 
 export default function RegisterScreen() {
   const dispatch = useDispatch<AppDispatch>();
+  const router = useRouter();
   const { data, error } = useSelector((state: any) => state.register);
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
@@ -112,7 +114,10 @@ export default function RegisterScreen() {
         {/* Footer */}
         <p className="text-center text-sm text-gray-500 mt-6">
           Already have an account?
-          <span className="text-purple-600 cursor-pointer hover:underline ml-1">
+          <span
+            className="text-purple-600 cursor-pointer hover:underline ml-1"
+            onClick={() => router.push("login")}
+          >
             Login
           </span>
         </p>

@@ -8,7 +8,7 @@ interface UserDataProps {
   password: string;
 }
 
-interface InitialStateProps {
+export interface InitialStateProps {
   loading: boolean;
   data: any | null;
   error: string | null;
@@ -31,7 +31,12 @@ export const login = createAsyncThunk(
         password: password,
       });
 
-      console.log("response of Login api", response.data);
+      if (response?.data?.jwt && response?.data?.user) {
+        localStorage.setItem("usertoken", response?.data?.jwt);
+        console.log("response.data.user is",response.data.user)
+        localStorage.setItem("userDetails", JSON.stringify(response.data.user));
+      }
+
       return response.data;
     } catch (error) {
       console.log("Error in login getuser api", error);

@@ -76,13 +76,6 @@ const Products = ({
   );
   return (
     <div className="grid sm:grid-cols-2 md:grid-cols-3 p-5 gap-3">
-      {/* <div className="w-4/5 sm:w-auto sm:h-auto md:h-10/12 mb-3 overflow-hidden flex items-center justify-center mx-auto shadow-2xl shadow-green-300/35">
-        <img
-          src={imageUrl}
-          alt={name}
-          className="w-full h-full object-cover p-5"
-        />
-      </div> */}
       <div className="w-full h-96 flex items-center justify-center bg-white shadow-lg rounded-lg overflow-hidden">
         <img
           src={imageUrl}

@@ -150,11 +150,28 @@ const FlipkartHeader = () => {
               )}
             </div>
             <CustomButton label="Cart" leftIcon={ShoppingCart} iconSize={25} />
+
+            <img
+              src="/profile_placeholder.png"
+              width={30}
+              height={30}
+              alt="Picture of the author"
+              className="rounded-full"
+              onClick={() => router.push("profile")}
+            />
           </div>
 
           {/* cart Icon for mobile size */}
-          <div className="lg:hidden ml-auto">
-            <CustomButton leftIcon={ShoppingCart} iconSize={25} />
+          <div className="lg:hidden ml-auto flex flex-row items-center justify-between">
+            <CustomButton leftIcon={ShoppingCart} iconSize={30} />
+            <img
+              src="/profile_placeholder.png"
+              width={40}
+              height={40}
+              alt="Picture of the author"
+              className="rounded-full resize"
+              onClick={() => router.push("profile")}
+            />
           </div>
         </div>
       </header>

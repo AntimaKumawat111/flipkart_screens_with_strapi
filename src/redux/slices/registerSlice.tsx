@@ -66,7 +66,6 @@ const RegisterSlice = createSlice({
     builder.addCase(register.rejected, (state, action) => {
       state.loading = false;
       state.error = action.payload as string;
-      console.log("{}{]][]}}", action.payload);
     });
   },
 });

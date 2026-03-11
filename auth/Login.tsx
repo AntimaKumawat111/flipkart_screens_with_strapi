@@ -5,10 +5,11 @@ import { Button } from "@/components/ui/button";
 import { login } from "@/src/redux/slices/loginSlice";
 import { AppDispatch } from "@/src/redux/store";
 import { useDispatch } from "react-redux";
+import { useRouter } from "next/navigation";
 
 function LoginScreen() {
   const dispatch = useDispatch<AppDispatch>();
-
+  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
@@ -76,13 +77,23 @@ function LoginScreen() {
             Login
           </Button>
         </form>
-
-        <p className="text-center text-sm text-gray-500 mt-6">
-          Don't have an account?
-          <span className="text-purple-600 cursor-pointer hover:underline ml-1">
-            Sign Up
+        <div className="mt-3 flex flex-col gap-2">
+          <span
+            className="text-purple-600 text-sm cursor-pointer hover:underline  "
+            onClick={() => router.push("forgot-password")}
+          >
+            Forgot Password?
           </span>
-        </p>
+          <p className="text-center text-sm text-gray-500 ">
+            Don't have an account?
+            <span
+              className="text-purple-600 cursor-pointer hover:underline ml-1"
+              onClick={() => router.push("register")}
+            >
+              Sign Up
+            </span>
+          </p>
+        </div>
       </div>
     </div>
   );
